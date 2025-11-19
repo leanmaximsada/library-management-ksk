@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography, FormGroup, FormControlLabel, Checkbox, Divider, useTheme, Button } from '@mui/material';
+import { Box, Typography, FormGroup, FormControlLabel, Checkbox, useTheme, Button, Grid } from '@mui/material';
 import ClearIcon from '@mui/icons-material/Clear';
 
 const FilterPanel = ({ onFilterChange }) => {
@@ -80,15 +80,58 @@ const FilterPanel = ({ onFilterChange }) => {
     );
   };
 
+  const checkboxSx = {
+    color: theme.palette.success.main,
+    '&.Mui-checked': {
+      color: theme.palette.success.main,
+    },
+  };
+
+  const filterSections = [
+    {
+      key: 'genre',
+      title: 'Genre',
+      options: [
+        { value: 'fiction', label: 'Fiction' },
+        { value: 'nonfiction', label: 'Non-fiction' },
+        { value: 'adventure', label: 'Adventure' },
+        { value: 'biography', label: 'Biography' },
+        { value: 'science', label: 'Science' },
+        { value: 'history', label: 'History' },
+      ],
+    },
+    {
+      key: 'status',
+      title: 'Status',
+      options: [
+        { value: 'available', label: 'Available' },
+        { value: 'loaned', label: 'Loaned' },
+        { value: 'reserved', label: 'Reserved' },
+        { value: 'lost', label: 'Lost' },
+        { value: 'damaged', label: 'Damaged' },
+      ],
+    },
+    {
+      key: 'publicationDate',
+      title: 'Publication Date',
+      options: [
+        { value: 'before2000', label: 'Before 2000' },
+        { value: '2000-2010', label: '2000-2010' },
+        { value: '2011-2020', label: '2011-2020' },
+        { value: 'after2020', label: 'After 2020' },
+      ],
+    },
+  ];
+
   return (
     <Box
       sx={{
-        width: '280px',
+        width: '100%',
         backgroundColor: theme.palette.background.paper,
-        padding: '20px',
+        padding: '16px',
         borderRadius: '8px',
         boxShadow: theme.shadows[2],
-        marginRight: '20px',
+        marginBottom: '20px',
       }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -118,297 +161,42 @@ const FilterPanel = ({ onFilterChange }) => {
         )}
       </Box>
 
-      {/* Genre Section */}
-      <Box sx={{ marginBottom: '24px' }}>
-        <Typography
-          variant="subtitle2"
-          sx={{
-            fontSize: '14px',
-            fontWeight: '600',
-            marginBottom: '12px',
-            color: theme.palette.text.secondary,
-          }}
-        >
-          Genre
-        </Typography>
-        <FormGroup>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.genre.fiction}
-                onChange={() => handleFilterChange('genre', 'fiction')}
+      <Grid container spacing={2}>
+        {filterSections.map((section) => (
+          <Grid item xs={12} md={4} key={section.key}>
+            <Box>
+              <Typography
+                variant="subtitle2"
                 sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
+                  fontSize: '13px',
+                  fontWeight: '600',
+                  marginBottom: '8px',
+                  color: theme.palette.text.secondary,
                 }}
-              />
-            }
-            label="Fiction"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.genre.nonfiction}
-                onChange={() => handleFilterChange('genre', 'nonfiction')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Non-fiction"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.genre.adventure}
-                onChange={() => handleFilterChange('genre', 'adventure')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Adventure"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.genre.biography}
-                onChange={() => handleFilterChange('genre', 'biography')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Biography"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.genre.science}
-                onChange={() => handleFilterChange('genre', 'science')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Science"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.genre.history}
-                onChange={() => handleFilterChange('genre', 'history')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="History"
-          />
-        </FormGroup>
-      </Box>
-
-      <Divider sx={{ marginBottom: '24px' }} />
-
-      {/* Status Section */}
-      <Box sx={{ marginBottom: '24px' }}>
-        <Typography
-          variant="subtitle2"
-          sx={{
-            fontSize: '14px',
-            fontWeight: '600',
-            marginBottom: '12px',
-            color: theme.palette.text.secondary,
-          }}
-        >
-          Status
-        </Typography>
-        <FormGroup>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.status.available}
-                onChange={() => handleFilterChange('status', 'available')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Available"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.status.loaned}
-                onChange={() => handleFilterChange('status', 'loaned')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Loaned"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.status.reserved}
-                onChange={() => handleFilterChange('status', 'reserved')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Reserved"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.status.lost}
-                onChange={() => handleFilterChange('status', 'lost')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Lost"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.status.damaged}
-                onChange={() => handleFilterChange('status', 'damaged')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Damaged"
-          />
-        </FormGroup>
-      </Box>
-
-      <Divider sx={{ marginBottom: '24px' }} />
-
-      {/* Publication Date Section */}
-      <Box>
-        <Typography
-          variant="subtitle2"
-          sx={{
-            fontSize: '14px',
-            fontWeight: '600',
-            marginBottom: '12px',
-            color: theme.palette.text.secondary,
-          }}
-        >
-          Publication Date
-        </Typography>
-        <FormGroup>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.publicationDate.before2000}
-                onChange={() => handleFilterChange('publicationDate', 'before2000')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="Before 2000"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.publicationDate['2000-2010']}
-                onChange={() => handleFilterChange('publicationDate', '2000-2010')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="2000-2010"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.publicationDate['2011-2020']}
-                onChange={() => handleFilterChange('publicationDate', '2011-2020')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="2011-2020"
-            sx={{ marginBottom: '8px' }}
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={filters.publicationDate.after2020}
-                onChange={() => handleFilterChange('publicationDate', 'after2020')}
-                sx={{
-                  color: theme.palette.success.main,
-                  '&.Mui-checked': {
-                    color: theme.palette.success.main,
-                  },
-                }}
-              />
-            }
-            label="After 2020"
-          />
-        </FormGroup>
-      </Box>
+              >
+                {section.title}
+              </Typography>
+              <FormGroup>
+                {section.options.map((option) => (
+                  <FormControlLabel
+                    key={option.value}
+                    control={
+                      <Checkbox
+                        size="small"
+                        checked={filters[section.key][option.value]}
+                        onChange={() => handleFilterChange(section.key, option.value)}
+                        sx={checkboxSx}
+                      />
+                    }
+                    label={option.label}
+                    sx={{ marginBottom: '4px' }}
+                  />
+                ))}
+              </FormGroup>
+            </Box>
+          </Grid>
+        ))}
+      </Grid>
     </Box>
   );
 };
