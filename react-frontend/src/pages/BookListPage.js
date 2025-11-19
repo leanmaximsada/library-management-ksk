@@ -69,9 +69,9 @@ const BookListPage = () => {
         </Box>
 
         {/* Filter Panel and Book List */}
-        <Box sx={{ display: 'flex' }}>
+        <Box>
           <FilterPanel onFilterChange={handleFilterChange} />
-          <Box sx={{ flex: 1 }}>
+          <Box sx={{ marginTop: '20px' }}>
             <Box
               sx={{
                 display: 'flex',

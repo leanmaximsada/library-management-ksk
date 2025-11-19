@@ -1,6 +1,6 @@
 // database.js
 
-require('dotenv').config();
+// Note: dotenv.config() is now called in app.js before this module is imported
 const { Sequelize } = require('sequelize');
 
 const DB_CONNECTION = process.env.DB_CONNECTION || 'pgsql';

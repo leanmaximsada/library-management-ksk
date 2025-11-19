@@ -6,6 +6,16 @@ const TELEGRAM_BASE_URL = TELEGRAM_BOT_TOKEN
   ? `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}`
   : null;
 
+// Log token info on module load (for debugging - shows first 10 and last 4 chars)
+if (TELEGRAM_BOT_TOKEN) {
+  const masked = TELEGRAM_BOT_TOKEN.length > 14 
+    ? `${TELEGRAM_BOT_TOKEN.substring(0, 10)}...${TELEGRAM_BOT_TOKEN.substring(TELEGRAM_BOT_TOKEN.length - 4)}`
+    : '***';
+  console.log(`[Telegram Service] Bot token loaded: ${masked}`);
+} else {
+  console.warn('[Telegram Service] TELEGRAM_BOT_TOKEN is not set in environment variables');
+}
+
 const sendTelegramMessage = async (chatId, text) => {
   if (!TELEGRAM_BASE_URL) {
     console.warn('Telegram bot token is not configured. Skipping message delivery.');
