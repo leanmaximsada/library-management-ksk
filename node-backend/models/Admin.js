@@ -20,6 +20,19 @@ const Admin = sequelize.define('Admin', {
       isEmail: true,
     },
   },
+  phoneNumber: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    unique: true,
+    validate: {
+      len: [6, 32],
+    },
+  },
+  telegramChatId: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    unique: true,
+  },
   passwordHash: {
     type: DataTypes.STRING,
     allowNull: false,
@@ -36,6 +49,14 @@ const Admin = sequelize.define('Admin', {
   },
   lastLoginAt: {
     type: DataTypes.DATE,
+  },
+  resetCodeHash: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  resetCodeExpiresAt: {
+    type: DataTypes.DATE,
+    allowNull: true,
   },
 }, {
   tableName: 'admins',

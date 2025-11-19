@@ -62,6 +62,8 @@ const SettingsPage = () => {
     id: null,
     username: '',
     email: '',
+    phoneNumber: '',
+    telegramChatId: '',
     role: 'admin',
     status: 'active',
     password: '',
@@ -172,6 +174,8 @@ const SettingsPage = () => {
         id: admin.id,
         username: admin.username,
         email: admin.email,
+        phoneNumber: admin.phoneNumber || '',
+        telegramChatId: admin.telegramChatId || '',
         role: admin.role || 'admin',
         status: admin.status || 'active',
         password: '',
@@ -181,6 +185,8 @@ const SettingsPage = () => {
         id: null,
         username: '',
         email: '',
+        phoneNumber: '',
+        telegramChatId: '',
         role: 'admin',
         status: 'active',
         password: '',
@@ -195,7 +201,7 @@ const SettingsPage = () => {
 
   const handleSaveAdmin = async () => {
     try {
-      if (!adminForm.username || !adminForm.email) {
+    if (!adminForm.username || !adminForm.email || !adminForm.phoneNumber) {
         showSnackbar(t('settings.adminValidationError'), 'error');
         return;
       }
@@ -208,6 +214,8 @@ const SettingsPage = () => {
       const payload = {
         username: adminForm.username,
         email: adminForm.email,
+        phoneNumber: adminForm.phoneNumber,
+        telegramChatId: adminForm.telegramChatId || null,
         role: adminForm.role,
         status: adminForm.status,
       };
@@ -1009,6 +1017,7 @@ const SettingsPage = () => {
               <TableRow>
                 <TableCell>{t('settings.username')}</TableCell>
                 <TableCell>{t('common.email')}</TableCell>
+                <TableCell>{t('settings.phoneNumber')}</TableCell>
                 <TableCell>{t('settings.role')}</TableCell>
                 <TableCell>{t('common.status')}</TableCell>
                 <TableCell align="right">{t('common.actions')}</TableCell>
@@ -1032,6 +1041,7 @@ const SettingsPage = () => {
                   <TableRow key={admin.id}>
                     <TableCell>{admin.username}</TableCell>
                     <TableCell>{admin.email}</TableCell>
+                    <TableCell>{admin.phoneNumber || '-'}</TableCell>
                     <TableCell>
                       <Chip
                         label={admin.role}
@@ -1085,6 +1095,25 @@ const SettingsPage = () => {
                 type="email"
               />
             </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={t('settings.phoneNumber')}
+                  value={adminForm.phoneNumber}
+                  onChange={(e) => handleAdminFormChange('phoneNumber', e.target.value)}
+                  required
+                  type="tel"
+                />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={t('settings.telegramChatId')}
+                  value={adminForm.telegramChatId}
+                  onChange={(e) => handleAdminFormChange('telegramChatId', e.target.value)}
+                  helperText={t('settings.telegramChatIdHint')}
+                />
+              </Grid>
             <Grid item xs={12} md={6}>
               <FormControl fullWidth>
                 <InputLabel>{t('settings.role')}</InputLabel>

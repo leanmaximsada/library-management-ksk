@@ -58,9 +58,12 @@ zh.settings = {
   addAdmin: '新增管理员',
   editAdmin: '编辑管理员',
   username: '用户名',
+  phoneNumber: '电话号码',
   role: '角色',
   roleAdmin: '管理员',
   roleSuperAdmin: '超级管理员',
+  telegramChatId: 'Telegram 聊天 ID',
+  telegramChatIdHint: '可选。填写 Telegram 机器人提供的聊天 ID。',
   password: '密码',
   passwordOptional: '留空保持原密码',
   statusActive: '启用',
@@ -71,7 +74,7 @@ zh.settings = {
   noAdmins: '暂无管理员',
   deleteAdminTitle: '删除管理员',
   deleteAdminMessage: '确定删除管理员',
-  adminValidationError: '用户名和邮箱不能为空',
+  adminValidationError: '用户名、邮箱和电话号码不能为空',
   adminPasswordRequired: '新管理员必须设置密码'
 };
 
@@ -81,7 +84,23 @@ zh.auth = {
   subtitle: '使用管理员账号访问图书馆后台',
   usernameOrEmail: '用户名或邮箱',
   password: '密码',
+  phoneNumber: '电话号码',
   login: '登录',
+  forgotPassword: '忘记密码？',
+  forgotPasswordTitle: '重置管理员密码',
+  resetInstructions: '请输入用户名 / 邮箱以及资料中的电话号码，我们会通过 Telegram 发送验证码。',
+  resetCodeInstructions: '输入 Telegram 收到的验证码并设置新密码。',
+  resetValidationError: '请填写所有必填字段。',
+  resetCodeSent: '验证码已通过 Telegram 发送。',
+  resetCodeError: '无法发送 Telegram 验证码，请重试。',
+  resetFailure: '无法重置密码，请重试。',
+  resetSuccess: '密码已更新，可以重新登录。',
+  sendCode: '发送验证码',
+  resetPassword: '重置密码',
+  resetCodeLabel: '验证码',
+  newPassword: '新密码',
+  confirmPassword: '确认密码',
+  passwordMismatch: '两次输入的密码不一致。',
   loginError: '无法登录，请重试。'
 };
 
